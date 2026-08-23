@@ -137,7 +137,3 @@ All settings live in the `.env` file:
 2. Daemon detects failed jobs via Immich API
 3. Daemon clears the failures and re-queues assets
 4. Laptop comes back → jobs process successfully
-
-## License
-
-MIT
