@@ -19,5 +19,14 @@ except ValueError:
     logger.error("CHECK_INTERVAL must be an integer, falling back to 120s.")
     CHECK_INTERVAL = 120
 
+try:
+    SWEEP_EVERY = int(os.getenv("SWEEP_EVERY", "5"))
+    if SWEEP_EVERY < 1:
+        logger.warning("SWEEP_EVERY must be at least 1, setting to 1.")
+        SWEEP_EVERY = 1
+except ValueError:
+    logger.error("SWEEP_EVERY must be an integer, falling back to 5.")
+    SWEEP_EVERY = 5
+
 _monitored_jobs_env = os.getenv("MONITORED_JOBS", "faceDetection,smartSearch,metadataExtraction")
 MONITORED_JOBS = [job.strip() for job in _monitored_jobs_env.split(",") if job.strip()]
