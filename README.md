@@ -95,7 +95,7 @@ All settings live in the `.env` file:
 | `IMMICH_API_KEY` | *(required)* | Administrator API key |
 | `CHECK_INTERVAL` | `120` | Seconds between each check (minimum 10) |
 | `SWEEP_EVERY` | `5` | Every N cycles, do a full sweep for orphaned unprocessed assets |
-| `MONITORED_JOBS` | `faceDetection,smartSearch,metadataExtraction` | Comma-separated list of queues to watch |
+| `MONITORED_JOBS` | `faceDetection,smartSearch,metadataExtraction,ocr` | Comma-separated list of queues to watch |
 
 ### Available Queue Names
 
@@ -104,6 +104,7 @@ All settings live in the `.env` file:
 | `faceDetection` | Detect faces in photos |
 | `facialRecognition` | Match detected faces to people |
 | `smartSearch` | Generate CLIP embeddings for smart search |
+| `ocr` | Extract text from images using OCR |
 | `metadataExtraction` | Extract EXIF/metadata from assets |
 | `thumbnailGeneration` | Generate preview thumbnails |
 | `videoConversion` | Transcode video files |

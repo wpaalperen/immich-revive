@@ -28,5 +28,5 @@ except ValueError:
     logger.error("SWEEP_EVERY must be an integer, falling back to 5.")
     SWEEP_EVERY = 5
 
-_monitored_jobs_env = os.getenv("MONITORED_JOBS", "faceDetection,smartSearch,metadataExtraction")
+_monitored_jobs_env = os.getenv("MONITORED_JOBS", "faceDetection,smartSearch,metadataExtraction,ocr")
 MONITORED_JOBS = [job.strip() for job in _monitored_jobs_env.split(",") if job.strip()]
