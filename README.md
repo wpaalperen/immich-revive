@@ -111,29 +111,5 @@ All settings live in the `.env` file:
 | `duplicateDetection` | Find duplicate assets |
 | `sidecar` | Process sidecar (XMP) files |
 
-## How It Works
-
-```
-┌─────────────────────────────────────┐
-│  Immich Server                      │
-│                                     │
-│  ┌───────────┐   ┌───────────────┐  │
-│  │ Immich    │   │ Auto-Resume   │  │
-│  │ Server    │◄──│ Daemon        │  │
-│  │           │   │               │  │
-│  └─────┬─────┘   └───────────────┘  │
-│        │  ML requests               │
-└────────┼────────────────────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  ML Server          │ ← may go offline
-│  immich-machine-    │
-│  learning container │
-└─────────────────────┘
-```
-
-1. ML server goes offline → ML jobs fail
-2. Daemon detects failed jobs via Immich API
-3. Daemon clears the failures and re-queues assets
+nd re-queues assets
 4. ML server comes back → jobs process successfully
