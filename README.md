@@ -111,5 +111,4 @@ All settings live in the `.env` file:
 | `duplicateDetection` | Find duplicate assets |
 | `sidecar` | Process sidecar (XMP) files |
 
-nd re-queues assets
-4. ML server comes back → jobs process successfully
+
